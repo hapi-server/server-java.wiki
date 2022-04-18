@@ -39,3 +39,6 @@ This program will be run any time the file time on the cached response.  So to c
 touch config/catalog.json
 ~~~~~
 and then reload the page.
+
+# info responses
+Info responses are also either 
