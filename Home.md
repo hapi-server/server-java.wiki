@@ -24,7 +24,7 @@ catalog.json  config.json
 ~~~~~
 
 ## config/catalog.json
-This is the configuration for the catalog.  This may be just the contents that should be sent when a catalog request is made.  When the server is started and the first catalog request is made, this file is compared to catalog.json in the main directory and updates will be incorporated into the server.  For example, if the json is misformatted, the server will ignore the updates until the json parses.
+This is the configuration for the catalog.  This may be just the contents that should be sent when a catalog request is made.  When the server is started and the first catalog request is made, this file time is compared to catalog.json in the main directory and updates will be incorporated into the server.  For example, if the json is misformatted, the server will ignore the updates until the json parses.
 
 The file can also refer to a program which is run to produce the catalog response.
 ~~~~~
@@ -34,3 +34,8 @@ The file can also refer to a program which is run to produce the catalog respons
     "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh catalog"
 }
 ~~~~~
+This program will be run any time the file time on the cached response.  So to cause the program to rerun and update the cache file, simply touch the file to update its timestamp:
+~~~~~
+touch config/catalog.json
+~~~~~
+and then reload the page.
