@@ -70,6 +70,21 @@ The "data" node of configuration files controls how data is read in.  There are 
 | aggregation  | files | template spec like $Y$m$d.csv is used to combine files |
 | classpath | class | a HapiRecordSource object is created and used to create records |
 
+### What is a HapiRecordSource
+HAPIRecordSource.java is an interface which describes a source of HAPI records.  It is created by 
+<a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/SourceRegistry.java">SourceRegistry.getSource</a> which looks up the data node from the configurations.  A HapiRecordSource has the methods:
+
+| method | description |
+| --- | ----- |
+| hasParamSubsetIterator() | true means the data source can return a subset of the data.
+| getIterator<HapiRecord>(start,stop,params) | returns an iterator which has a subset of the parameters.
+| getIterator<HapiRecord>(start,stop) | returns an iterator which returns all parameters.
+| hasGranuleIterator() | returns true when the data source must be called granule at a time.  The server itself will aggregate the data.
+| getGranuleIterator() | returns an iterator which provides the time ranges which must be called.  These will be 14-integer time ranges.
+| getTimeStamp() | return null or the timestamp of the most recent change to the data, so that the client can cache results.
+
+
+
 ### spawn source
 A command is executed to create a stream if HAPI records.  Let's start with an example:
 
