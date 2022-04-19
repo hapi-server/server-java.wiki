@@ -86,13 +86,13 @@ HAPIRecordSource.java is an interface which describes a source of HAPI records. 
 
 
 ### spawn source
-A command is executed to create a stream if HAPI records.  Let's start with an example:
+A command is executed to create a stream of HAPI records.  Let's start with an example:
 
 ~~~~~
 /home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh data ${id} ${start} ${stop}
 ~~~~~
 
-In this case the start time, stop time, and id are inserted into the command line and the command is executed.  Its stdout is then feed 
+In this case the start time, stop time, and id are inserted into the command line and the command is executed.  Its stdout is then fed 
 into the data servlet which does additional operations to the data, such as: 
 * making sure the response has the correct fields, parsing and reformatting times and other fields to the requested format.
 * trimming data which is outside of the bounds specified by start and stop, making sure the response is compliant.
