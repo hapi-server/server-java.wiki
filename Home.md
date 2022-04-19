@@ -65,5 +65,41 @@ The "data" node of configuration files controls how data is read in.  There are 
 
 | source | arguments | description |
 | --- | ---- | ----- |
-| spawn | command | the command is run and its response on stdout is the data response . |
-| hapi   | url | another HAPI server provides this data |
+| spawn | command | the command is run and its response on stdout is the data response |
+| hapiserver   | url | another HAPI server provides this data |
+| aggregation  | files | template spec like $Y$m$d.csv is used to combine files |
+| classpath | class | a HapiRecordSource object is created and used to create records |
+
+### spawn source
+A command is executed to create a stream if HAPI records.  Let's start with an example:
+
+~~~~~
+/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh data ${id} ${start} ${stop}
+~~~~~
+
+In this case the start time, stop time, and id are inserted into the command line and the command is executed.  Its stdout is then feed 
+into the data servlet which does additional operations to the data, such as: 
+* making sure the response has the correct fields, parsing and reformatting times and other fields to the requested format.
+* trimming data which is outside of the bounds specified by start and stop, making sure the response is compliant.
+* caching slow responses so that if requested again they will be faster.  This is not yet implemented.
+
+So note that the stderr can be used for debug messages.  Also note that the server does not sort records which must be monotonic in time (or cull out-of-order records), and this might be done in the future.
+
+It might also be the case that the reader doesn't accept times in arbitrary formats, so the server provides timeFormat and granuleSize parameters.  In the config json file, this might look like:
+
+~~~~~
+{
+    "info":{
+        "source":"spawn",
+        "command":"/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh info ${id}"
+    },
+    "data": {
+        "source": "spawn",
+        "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh data ${id} ${start} ${stop}",
+        "timeFormat": "$Y-$m-$dZ",
+        "granuleSize": "P1D"
+    }
+}
+~~~~~
+`timeFormat` specifies that the data reader command is expecting times to be formatted like $Y-$m-$dZ (see URI_Templates).  `granuleSize` set to P1D means that the request is broken up into daily (P1D means a duration of one day) granules, and the reader is called for each granule.  
+
