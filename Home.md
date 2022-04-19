@@ -103,3 +103,6 @@ It might also be the case that the reader doesn't accept times in arbitrary form
 ~~~~~
 `timeFormat` specifies that the data reader command is expecting times to be formatted like $Y-$m-$dZ (see URI_Templates).  `granuleSize` set to P1D means that the request is broken up into daily (P1D means a duration of one day) granules, and the reader is called for each granule.  
 
+The data command can also have `${parameters}` which will mean that the server can call the reader to read a specific set of 
+parameters.  For example, we wouldn't want to force the client to read all data out of a CDF file to read just one parameter, so the reader can handle this.  When `${parameters}` is missing, the reader must return all parameters and then the server will subset the parameters 
+for the client.
