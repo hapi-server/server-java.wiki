@@ -24,7 +24,7 @@ catalog.json  config.json
 ~~~~~
 
 ## config/catalog.json
-This is the configuration for the catalog.  This may be just the contents that should be sent when a catalog request is made.  When the server is started and the first catalog request is made, this file time is compared to catalog.json in the main directory and updates will be incorporated into the server.  For example, if the json is misformatted, the server will ignore the updates until the json parses.
+This is the configuration for the catalog.  This may be just the contents that should be sent when a catalog request is made.  When the server is started and the first catalog request is made, this file time is compared to catalog.json in the main directory and updates will be incorporated into the server.  For example, a new dataset is added and the json saved.  A request is made for the catalog and then validity checks are made and it is incorporated, or a json formatting error is caught and the server's old catalog is served until the error is corrected.
 
 The file can also refer to a program which is run to produce the catalog response.
 ~~~~~
@@ -40,5 +40,30 @@ touch config/catalog.json
 ~~~~~
 and then reload the page.
 
-# info responses
-Info responses are also either 
+# dataset configurations
+Each dataset within the HAPI server has a unique id.  For example, https://cdaweb.gsfc.nasa.gov/hapi/info?id=GOES13_EPS-MAGED_1MIN uses the id GOES13_EPS-MAGED_1MIN.  This will be paired with a time range to request data from the HAPI server.  In the server config area, files like <id>.json configure each identifier.  This will control the info response as well as the data response.  
+
+## info response
+The file <id>.json contains two nodes, "info" and "data" which will specify each response.  If the info node contains a well-formed info response, this response is sent out from the server when info for this id requested.  As with the catalog, sanity checks are performed to make sure the info response is properly formed.  Once accepted into the server, the info directory will contain the info response.  This can be thought of as a cache which is used to quickly provide responses, but also provides transparency so you can see what the server is doing.  
+
+The info response can contain macros which allow the specification to remain unchanged even though values change.  For example, "stopTime" indicates the end of a dataset, and macros like "now-PT24H" can be used to indicate that the data is valid up to 24 hours ago.  Other macros include:
+
+| --- | ---- | 
+| macro | meaning |
+| now   | the current time |
+| now-P1D | 24 hours ago |
+| lastday | last midnight boundary |
+| lastday-P5D | five days before the last midnight boundary  |
+| lastminute, lasthour, lastmonth | other boundaries |
+
+The file can also contain an info node with "source"="spawn" and a command which is issued which will provide the response.  When this is the case, the command is run and the result is stored in the info cache.  Updating the config file timestamp (with the touch command) will cause the configuration to be re-read and executed.
+
+Some servers will have many dataset ids which all have the same info response.  In this case, the one info response can be specified using the file "config.json".  Note this means that "config" and "catalog" cannot be used as dataset names.
+
+## data response
+The "data" node of configuration files controls how data is read in.  There are a number of supported "source" values.  For example, "spawn" and then "command" specify a command which is run and the csv data response is provided.  Here is a list of supported sources:
+
+| source | arguments | description |
+| --- | ---- | ----- |
+| spawn | command | the command is run and its response on stdout is the data response . |
+| hapi   | url | another HAPI server provides this data |
