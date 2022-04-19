@@ -48,8 +48,8 @@ The file <id>.json contains two nodes, "info" and "data" which will specify each
 
 The info response can contain macros which allow the specification to remain unchanged even though values change.  For example, "stopTime" indicates the end of a dataset, and macros like "now-PT24H" can be used to indicate that the data is valid up to 24 hours ago.  Other macros include:
 
-| --- | ---- | 
 | macro | meaning |
+| --- | ---- | 
 | now   | the current time |
 | now-P1D | 24 hours ago |
 | lastday | last midnight boundary |
