@@ -77,10 +77,10 @@ HAPIRecordSource.java is an interface which describes a source of HAPI records. 
 | method | description |
 | --- | ----- |
 | hasParamSubsetIterator() | true means the data source can return a subset of the data.
-| getIterator<HapiRecord>(start,stop,params) | returns an iterator which has a subset of the parameters.
-| getIterator<HapiRecord>(start,stop) | returns an iterator which returns all parameters.
+| getIterator(start,stop,params) &rarr; Iterator&lt;HapiRecord&gt; | returns an iterator which has a subset of the parameters.
+| getIterator(start,stop) &rarr; Iterator&lt;HapiRecord&gt; | returns an iterator which returns all parameters.
 | hasGranuleIterator() | returns true when the data source must be called granule at a time.  The server itself will aggregate the data.
-| getGranuleIterator() | returns an iterator which provides the time ranges which must be called.  These will be 14-integer time ranges.
+| getGranuleIterator(start,stop) &rarr; Iterator&lt;int[]&gt; | returns an iterator which provides the time ranges which must be called.  These will be 14-integer time ranges.
 | getTimeStamp() | return null or the timestamp of the most recent change to the data, so that the client can cache results.
 
 and the <a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/HapiRecordSource.java">
