@@ -123,7 +123,7 @@ The data command can also have `${parameters}` which will mean that the server c
 parameters.  For example, we wouldn't want to force the client to read all data out of a CDF file to read just one parameter, so the reader can handle this.  When `${parameters}` is missing, the reader must return all parameters and then the server will subset the parameters 
 for the client.
 
-# classpath source
+### classpath source
 This allows a custom Java class to read in the data. 
 
 ~~~~~
