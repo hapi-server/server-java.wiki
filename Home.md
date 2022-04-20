@@ -137,5 +137,6 @@ This allows a custom Java class to read in the data.
 }
 ~~~~~
 
-This will create an instance of org.hapiserver.WindSwe2mDataSource, which is used to load data.  The constructor is called with the 
-arguments specified in "args", of it is missing then four arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
+This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a HapiDataSource and is used to load data.  The 
+constructor is called with the arguments specified in "args", each can be of type String or number.  If args is missing, then 
+four default arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
