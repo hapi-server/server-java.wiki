@@ -83,7 +83,8 @@ HAPIRecordSource.java is an interface which describes a source of HAPI records. 
 | getGranuleIterator() | returns an iterator which provides the time ranges which must be called.  These will be 14-integer time ranges.
 | getTimeStamp() | return null or the timestamp of the most recent change to the data, so that the client can cache results.
 
-
+and the <a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/HapiRecordSource.java">
+HapiRecordSource class</a> is here.
 
 ### spawn source
 A command is executed to create a stream of HAPI records.  Let's start with an example:
