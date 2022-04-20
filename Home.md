@@ -131,9 +131,11 @@ This allows a custom Java class to read in the data.
     "info":{ "...":"omitted for brevity" },
     "data": {
         "source": "classpath",
-        "class": "org.hapiserver.WindSwe2mDataSource"
+        "class": "org.hapiserver.WindSwe2mDataSource",
+        "args": [ "file:/home/jbf/ct/data.backup/2022/wind_swe_2m/","${id}" ]
     }
 }
 ~~~~~
 
-This will create an instance of org.hapiserver.WindSwe2mDataSource, which is used to load data.
+This will create an instance of org.hapiserver.WindSwe2mDataSource, which is used to load data.  The constructor is called with the 
+arguments specified in "args", of it is missing then four arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
