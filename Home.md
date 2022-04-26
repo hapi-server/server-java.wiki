@@ -21,10 +21,10 @@ This code can be cloned and compiled against a server such as Apache Tomcat, ver
 The server has one variable which configures it, hapi_home.  This will be the name of a web-process-writable directory where the configuration is stored, along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
 
 ~~~~~
-spot9> ls /tmp/jbf-hapi-server/
+spot9> ls /tmp/demo-hapi-server/
 about.json  capabilities.json  catalog.json  config  data  info
 
-spot9> ls /tmp/jbf-hapi-server/config/
+spot9> ls /tmp/demo-hapi-server/config/
 catalog.json  config.json
 ~~~~~
 
