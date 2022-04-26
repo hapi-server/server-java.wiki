@@ -1,3 +1,8 @@
+# Audience 
+Java developers familiar with writing web applications.  The code uses hapi-server's 
+<a href='https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/TimeUtil.java'>TimeUtil.java</a> class for parsing and formatting times.  The code uses hapi-server's 
+<a href='https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/URITemplate.java'>URITemplate.java</a> class for resolving time ranges into sub-intervals and other controls where formatted times are useful.
+
 # Introduction 
 
 There are presently four or more different Java server implementations. It would be useful to have a framework which handles the "HAPI parts" of the server, such as input validation and data handling, so that those setting up servers can focus on the data sources feeding into the server.
