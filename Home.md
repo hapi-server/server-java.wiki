@@ -145,3 +145,19 @@ This allows a custom Java class to read in the data.
 This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a HapiDataSource and is used to load data.  The 
 constructor is called with the arguments specified in "args", each can be of type String or number.  If args is missing, then 
 four default arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
+
+### aggregation source
+This combines pre-formatted csv responses into a stream of HapiRecords.  A file template
+is created using the URI_Templates specification.
+
+~~~~~
+{
+    "info":{ "...":"omitted for brevity" },
+    "data": {
+        "source": "aggregation",
+        "files": "https://jfaden.net/~jbf/data/gardenhouse/data/PoolTemperature/$Y/28.FF6319A21705.$Y$m$d.csv"
+    }
+}
+~~~~~
+
+This will read in files within the time range specified, combining them into one stream.
