@@ -77,7 +77,7 @@ The "data" node of configuration files controls how data is read in.  There are 
 
 ### What is a HapiRecordSource
 HAPIRecordSource.java is an interface which describes a source of HAPI records.  It is created by 
-<a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/SourceRegistry.java">SourceRegistry.getSource</a> which looks up the data node from the configurations.  A HapiRecordSource has the methods:
+<a href="https://github.com/hapi-server/server-java/blob/main/HapiServerBase/src/java/org/hapiserver/SourceRegistry.java">SourceRegistry.getSource</a> which looks up the data node from the configurations.  A HapiRecordSource has the methods:
 
 | method | description |
 | --- | ----- |
@@ -88,7 +88,7 @@ HAPIRecordSource.java is an interface which describes a source of HAPI records. 
 | getGranuleIterator(start,stop) &rarr; Iterator&lt;int[]&gt; | returns an iterator which provides the time ranges which must be called.  These will be 14-integer time ranges.
 | getTimeStamp() | return null or the timestamp of the most recent change to the data, so that the client can cache results.
 
-and the <a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/HapiRecordSource.java">
+and the <a href="https://github.com/hapi-server/server-java/blob/main/HapiServerBase/src/java/org/hapiserver/HapiRecordSource.java">
 HapiRecordSource class</a> is here.
 
 ### spawn source
