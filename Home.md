@@ -146,6 +146,8 @@ This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a H
 constructor is called with the arguments specified in "args", each can be of type String or number.  If args is missing, then 
 four default arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
 
+The tag "classpath" is used to specify the name of a jar file which contains the class.
+
 ### aggregation source
 This combines pre-formatted csv responses into a stream of HapiRecords.  A file template
 is created using the URI_Templates specification.
