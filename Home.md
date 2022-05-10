@@ -36,7 +36,7 @@ The file can also refer to a program which is run to produce the catalog respons
 {
     "HAPI": "3.0",
     "source": "spawn",
-    "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh catalog"
+    "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh catalog"
 }
 ~~~~~
 This program will be run any time the file time on the cached response.  So to cause the program to rerun and update the cache file, simply touch the file to update its timestamp:
