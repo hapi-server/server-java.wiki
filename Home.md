@@ -95,7 +95,7 @@ HapiRecordSource class</a> is here.
 A command is executed to create a stream of HAPI records.  Let's start with an example:
 
 ~~~~~
-/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh data ${id} ${start} ${stop}
+/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh data ${id} ${start} ${stop}
 ~~~~~
 
 In this case the start time, stop time, and id are inserted into the command line and the command is executed.  Its stdout is then fed 
@@ -112,11 +112,11 @@ It might also be the case that the reader doesn't accept times in arbitrary form
 {
     "info":{
         "source":"spawn",
-        "command":"/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh info ${id}"
+        "command":"/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh info ${id}"
     },
     "data": {
         "source": "spawn",
-        "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebRecordSource.sh data ${id} ${start} ${stop}",
+        "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh data ${id} ${start} ${stop}",
         "timeFormat": "$Y-$m-$dZ",
         "granuleSize": "P1D"
     }
