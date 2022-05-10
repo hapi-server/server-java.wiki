@@ -1,5 +1,5 @@
 # Audience 
-Java developers familiar with writing web applications.  The code uses hapi-server's 
+This document is intended for Java developers familiar with writing web applications.  The code uses hapi-server's 
 <a href='https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/TimeUtil.java'>TimeUtil.java</a> class for parsing and formatting times.  The code uses hapi-server's 
 <a href='https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/URITemplate.java'>URITemplate.java</a> class for resolving time ranges into sub-intervals and other controls where formatted times are useful.
 
