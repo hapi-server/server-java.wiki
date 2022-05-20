@@ -55,31 +55,57 @@ catalog.json  config.json
 ~~~~~
 
 ## config/catalog.json
-This is the configuration for the catalog.  This may be just the contents that 
+This is the configuration for the catalog.  This can be just the contents that 
 should be sent when a catalog request is made.  When the server is started and 
 the first catalog request is made, this file time is compared to catalog.json in 
-the main directory and updates will be incorporated into the server.  For 
+the main directory and updates will be accepted into the server.  For 
 example, a new dataset is added and the json saved.  A request is made for the 
-catalog and then validity checks are made and it is incorporated, or a json 
+catalog and then validity checks are made and it is accepted, or a json 
 formatting error is caught and the server's old catalog is served until the 
 error is corrected.
 
-The file can also refer to a program which is run to produce the catalog 
-response.
+Entries can also refer to an external source which will generate the catalog.
+For example, the HAPI server may be wrapping another server type, simply 
+translating responses.  In this case, "x_group_id" and "x_source" identify how
+the catalog entries will be read in.  
+
 ~~~~~
-{
-    "HAPI": "3.0",
-    "source": "spawn",
-    "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh catalog"
-}
+    "catalog" : [
+        {
+            "x_group_id": "wrap_hapi_server",
+            "x_source": "spawn",
+            "x_command": "wget -O - https://jfaden.net/HapiServerDemo/hapi/catalog",
+            "x_config": {
+                "info": {
+                    "source":"spawn",
+                    "command":"wget -O - https://jfaden.net/HapiServerDemo/hapi/info?id=${id}"
+                },
+                "data": {
+                    "source": "spawn",
+                    "command": "wget -O - https://jfaden.net/HapiServerDemo/hapi/data?id=${id}&start=${start}&stop=${stop}"
+                }
+            }
+        }
+    ]
 ~~~~~
-This program will be run any time the file time on the cached response.  So to 
-cause the program to rerun and update the cache file, simply touch the file to 
-update its timestamp:
+
+In this example, where x_source is "spawn", the command "wget" is spawned and 
+the result will be a catalog. The entries in this catalog will be merged in to 
+the dataset catalog, replacing the one entry with the set returned by the spawn 
+call.  
+
+The source can also be "classpath" and a Java method will be called.  In this
+case, the jar file, the class within the jar file, and the static method with
+the class are identified.  The server will call this method and the JSON string
+returned will be the catalog which is merged in.
+
+This program will be run any time the file time on the cached response is older
+than the catalog.  So to cause the program to rerun and update the cache file, 
+simply touch the file to update its timestamp:
 ~~~~~
-touch config/catalog.json
+touch ${HAPI_HOME}/config/catalog.json
 ~~~~~
-and then reload the page.
+and then reload the page, or ${HAPI_HOME}/catalog.json can be deleted.
 
 # dataset configurations
 Each dataset within the HAPI server has a unique id.  For example, 
