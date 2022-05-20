@@ -1,24 +1,50 @@
 # Audience 
-This document is intended for Java developers familiar with writing web applications.  The code uses hapi-server's 
+This document is intended for Java developers familiar with writing web 
+applications.  The code uses hapi-server's 
 <a href='https://github.com/hapi-server/uri-templates/blob/master/UriTemplatesJava/src/org/hapiserver/TimeUtil.java'>TimeUtil.java</a> class for parsing and formatting times.  The code uses hapi-server's 
 <a href='https://github.com/hapi-server/uri-templates/blob/master/UriTemplatesJava/src/org/hapiserver/URITemplate.java'>URITemplate.java</a> class for resolving time ranges into sub-intervals and other controls where formatted times are useful.
 
 # Introduction 
 
-There are presently four or more different Java server implementations. It would be useful to have a framework which handles the "HAPI parts" of the server, such as input validation and data handling, so that those setting up servers can focus on the data sources feeding into the server.
+There are presently four or more different Java server implementations. It would 
+be useful to have a framework which handles the "HAPI parts" of the server, such 
+as input validation and data handling, so that those setting up servers can 
+focus on the data sources feeding into the server.
 
-This will be a Java servlet which implements the HAPI protocol (version 3.1), using plugins written and maintained by the data steward. How these plugins connect will be documented below, and may evolve as the server matures, but the intent is that plugins for the Python server might also be used with this server implementation.
+This will be a Java servlet which implements the HAPI protocol (version 3.1), 
+using plugins written and maintained by the data steward. How these plugins connect 
+will be documented below, and may evolve as the server matures, but the intent 
+is that plugins for the Python server might also be used with this server 
+implementation.
 
-Much of this is inspired by the lessons learned implementing Das2Servers, where a perl script would hand off control to a reader, which would generate a stream of data on stdout which would go through the server and then out to the client. The Das2Server would perform additional operations, such as data reduction, before sending out the stream to the client. The state-of-the-art Das2Server is implemented in Python and provides caches of reduced data. The HAPI server has similarities, except that subsetting and formatting must be done to service the request.
+Much of this is inspired by the lessons learned implementing Das2Servers, where 
+a perl script would hand off control to a reader, which would generate a stream 
+of data on stdout which would go through the server and then out to the client. 
+The Das2Server would perform additional operations, such as data reduction, 
+before sending out the stream to the client. The state-of-the-art Das2Server is 
+implemented in Python and provides caches of reduced data. The HAPI server has 
+similarities, except that subsetting and formatting must be done to service the 
+request.
 
-This will provide a number of features which the other implementations may be missing. The mature HAPI server will handle input validation, protecting the server from hostile attacks. It may provide caching of data when the readers are slow, and also validate that reader responses are correct. Readers should be allowed to be sloppy, so that boilerplate code for subsetting needn't appear in each reader.
+This will provide a number of features which the other implementations may be 
+missing. The mature HAPI server will handle input validation, protecting the 
+server from hostile attacks. It may provide caching of data when the readers are 
+slow, and also validate that reader responses are correct. Readers should be 
+allowed to be sloppy, so that boilerplate code for subsetting needn't appear in 
+each reader.
 
-Last, we intend to support use with Docker containers, so that it can be set up easily at such sites. A war file will be the initial target and Docker container will be provided later.
+Last, we intend to support use with Docker containers, so that it can be set up 
+easily at such sites. A war file will be the initial target and Docker container 
+will be provided later.
 
 # Getting Started
-This code can be cloned and compiled against a server such as Apache Tomcat, version 8.0 and up.  The server will initially have one dataset, intended to give a simple way to check that everything is running properly.
+This code can be cloned and compiled against a server such as Apache Tomcat, 
+version 8.0 and up.  The server will initially have one dataset, intended to 
+give a simple way to check that everything is running properly.
 
-The server has one variable which configures it, hapi_home.  This will be the name of a web-process-writable directory where the configuration is stored, along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
+The server has one variable which configures it, hapi_home.  This will be the 
+name of a web-process-writable directory where the configuration is stored, 
+along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
 
 ~~~~~
 spot9> ls /tmp/demo-hapi-server/
@@ -29,9 +55,17 @@ catalog.json  config.json
 ~~~~~
 
 ## config/catalog.json
-This is the configuration for the catalog.  This may be just the contents that should be sent when a catalog request is made.  When the server is started and the first catalog request is made, this file time is compared to catalog.json in the main directory and updates will be incorporated into the server.  For example, a new dataset is added and the json saved.  A request is made for the catalog and then validity checks are made and it is incorporated, or a json formatting error is caught and the server's old catalog is served until the error is corrected.
+This is the configuration for the catalog.  This may be just the contents that 
+should be sent when a catalog request is made.  When the server is started and 
+the first catalog request is made, this file time is compared to catalog.json in 
+the main directory and updates will be incorporated into the server.  For 
+example, a new dataset is added and the json saved.  A request is made for the 
+catalog and then validity checks are made and it is incorporated, or a json 
+formatting error is caught and the server's old catalog is served until the 
+error is corrected.
 
-The file can also refer to a program which is run to produce the catalog response.
+The file can also refer to a program which is run to produce the catalog 
+response.
 ~~~~~
 {
     "HAPI": "3.0",
@@ -39,19 +73,36 @@ The file can also refer to a program which is run to produce the catalog respons
     "command": "/home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh catalog"
 }
 ~~~~~
-This program will be run any time the file time on the cached response.  So to cause the program to rerun and update the cache file, simply touch the file to update its timestamp:
+This program will be run any time the file time on the cached response.  So to 
+cause the program to rerun and update the cache file, simply touch the file to 
+update its timestamp:
 ~~~~~
 touch config/catalog.json
 ~~~~~
 and then reload the page.
 
 # dataset configurations
-Each dataset within the HAPI server has a unique id.  For example, https://cdaweb.gsfc.nasa.gov/hapi/info?id=GOES13_EPS-MAGED_1MIN uses the id GOES13_EPS-MAGED_1MIN.  This will be paired with a time range to request data from the HAPI server.  In the server config area, files like <id>.json configure each identifier.  This will control the info response as well as the data response.  
+Each dataset within the HAPI server has a unique id.  For example, 
+https://cdaweb.gsfc.nasa.gov/hapi/info?id=GOES13_EPS-MAGED_1MIN uses the id 
+GOES13_EPS-MAGED_1MIN.  This will be paired with a time range to request data 
+from the HAPI server.  In the server config area, files like <id>.json configure 
+each identifier.  This will control the info response as well as the data 
+response.  
 
 ## info response
-The file <id>.json contains two nodes, "info" and "data" which will specify each response.  If the info node contains a well-formed info response, this response is sent out from the server when info for this id requested.  As with the catalog, sanity checks are performed to make sure the info response is properly formed.  Once accepted into the server, the info directory will contain the info response.  This can be thought of as a cache which is used to quickly provide responses, but also provides transparency so you can see what the server is doing.  
+The file <id>.json contains two nodes, "info" and "data" which will specify each 
+response.  If the info node contains a well-formed info response, this response 
+is sent out from the server when info for this id requested.  As with the 
+catalog, sanity checks are performed to make sure the info response is properly 
+formed.  Once accepted into the server, the info directory will contain the info 
+response.  This can be thought of as a cache which is used to quickly provide 
+responses, but also provides transparency so you can see what the server is 
+doing.  
 
-The info response can contain macros which allow the specification to remain unchanged even though values change.  For example, "stopTime" indicates the end of a dataset, and macros like "now-PT24H" can be used to indicate that the data is valid up to 24 hours ago.  Other macros include:
+The info response can contain macros which allow the specification to remain 
+unchanged even though values change.  For example, "stopTime" indicates the end 
+of a dataset, and macros like "now-PT24H" can be used to indicate that the data 
+is valid up to 24 hours ago.  Other macros include:
 
 | macro | meaning |
 | --- | ---- | 
@@ -61,12 +112,22 @@ The info response can contain macros which allow the specification to remain unc
 | lastday-P5D | five days before the last midnight boundary  |
 | lastminute, lasthour, lastmonth | other boundaries |
 
-The file can also contain an info node with "source"="spawn" and a command which is issued which will provide the response.  When this is the case, the command is run and the result is stored in the info cache.  Updating the config file timestamp (with the touch command) will cause the configuration to be re-read and executed.
+The file can also contain an info node with "source"="spawn" and a command which 
+is issued which will provide the response.  When this is the case, the command 
+is run and the result is stored in the info cache.  Updating the config file 
+timestamp (with the touch command) will cause the configuration to be re-read 
+and executed.
 
-Some servers will have many dataset ids which all have the same info response.  In this case, the one info response can be specified using the file "config.json".  Note this means that "config" and "catalog" cannot be used as dataset names.
+Some servers will have many dataset ids which all have the same info response.  
+In this case, the one info response can be specified using the file 
+"config.json".  Note this means that "config" and "catalog" cannot be used as 
+dataset names.
 
 ## data response
-The "data" node of configuration files controls how data is read in.  There are a number of supported "source" values.  For example, "spawn" and then "command" specify a command which is run and the csv data response is provided.  Here is a list of supported sources:
+The "data" node of configuration files controls how data is read in.  There are 
+a number of supported "source" values.  For example, "spawn" and then "command" 
+specify a command which is run and the csv data response is provided.  Here is a 
+list of supported sources:
 
 | source | arguments | description |
 | --- | ---- | ----- |
@@ -76,7 +137,8 @@ The "data" node of configuration files controls how data is read in.  There are 
 | classpath | class | a HapiRecordSource object is created and used to create records |
 
 ### What is a HapiRecordSource
-HAPIRecordSource.java is an interface which describes a source of HAPI records.  It is created by 
+HAPIRecordSource.java is an interface which describes a source of HAPI records.  
+It is created by 
 <a href="https://github.com/hapi-server/server-java/blob/main/HapiServer/src/java/org/hapiserver/SourceRegistry.java">SourceRegistry.getSource</a> which looks up the data node from the configurations.  A HapiRecordSource has the methods:
 
 | method | description |
@@ -92,21 +154,30 @@ and the <a href="https://github.com/hapi-server/server-java/blob/main/HapiServer
 HapiRecordSource class</a> is here.
 
 ### spawn source
-A command is executed to create a stream of HAPI records.  Let's start with an example:
+A command is executed to create a stream of HAPI records.  Let's start with an 
+example:
 
 ~~~~~
 /home/jbf/ct/hapi/git/server-java/SSCWebServer/src/SSCWebReader.sh data ${id} ${start} ${stop}
 ~~~~~
 
-In this case the start time, stop time, and id are inserted into the command line and the command is executed.  Its stdout is then fed 
+In this case the start time, stop time, and id are inserted into the command 
+line and the command is executed.  Its stdout is then fed 
 into the data servlet which does additional operations to the data, such as: 
-* making sure the response has the correct fields, parsing and reformatting times and other fields to the requested format.
-* trimming data which is outside of the bounds specified by start and stop, making sure the response is compliant.
-* caching slow responses so that if requested again they will be faster.  This is not yet implemented.
+* making sure the response has the correct fields, parsing and reformatting 
+times and other fields to the requested format.
+* trimming data which is outside of the bounds specified by start and stop, 
+making sure the response is compliant.
+* caching slow responses so that if requested again they will be faster.  
+This is not yet implemented.
 
-So note that the stderr can be used for debug messages.  Also note that the server does not sort records which must be monotonic in time (or cull out-of-order records), and this might be done in the future.
+So note that the stderr can be used for debug messages.  Also note that the 
+server does not sort records which must be monotonic in time (or cull 
+out-of-order records), and this might be done in the future.
 
-It might also be the case that the reader doesn't accept times in arbitrary formats, so the server provides timeFormat and granuleSize parameters.  In the config json file, this might look like:
+It might also be the case that the reader doesn't accept times in arbitrary 
+formats, so the server provides timeFormat and granuleSize parameters.  In the 
+config json file, this might look like:
 
 ~~~~~
 {
