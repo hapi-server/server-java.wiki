@@ -105,7 +105,8 @@ simply touch the file to update its timestamp:
 ~~~~~
 touch ${HAPI_HOME}/config/catalog.json
 ~~~~~
-and then reload the page, or ${HAPI_HOME}/catalog.json can be deleted.
+and then reload the page, or cached response, ${HAPI_HOME}/catalog.json, can be 
+deleted.
 
 # dataset configurations
 Each dataset within the HAPI server has a unique id.  For example, 
