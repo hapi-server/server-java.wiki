@@ -193,11 +193,17 @@ config json file, this might look like:
     }
 }
 ~~~~~
-`timeFormat` specifies that the data reader command is expecting times to be formatted like $Y-$m-$dZ (see URI_Templates).  `granuleSize` set to P1D means that the request is broken up into daily (P1D means a duration of one day) granules, and the reader is called for each granule.  
+`timeFormat` specifies that the data reader command is expecting times to be 
+formatted like $Y-$m-$dZ (see URI_Templates).  `granuleSize` set to P1D means 
+that the request is broken up into daily (P1D means a duration of one day) 
+granules, and the reader is called for each granule.  
 
-The data command can also have `${parameters}` which will mean that the server can call the reader to read a specific set of 
-parameters.  For example, we wouldn't want to force the client to read all data out of a CDF file to read just one parameter, so the reader can handle this.  When `${parameters}` is missing, the reader must return all parameters and then the server will subset the parameters 
-for the client.
+The data command can also have `${parameters}` which will mean that the server 
+can call the reader to read a specific set of parameters.  For example, we 
+wouldn't want to force the client to read all data out of a CDF file to read 
+just one parameter, so the reader can handle this.  When `${parameters}` is 
+missing, the reader must return all parameters and then the server will subset 
+the parameters for the client.
 
 ### classpath source
 This allows a custom Java class to read in the data. 
@@ -213,15 +219,18 @@ This allows a custom Java class to read in the data.
 }
 ~~~~~
 
-This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a HapiDataSource and is used to load data.  The 
-constructor is called with the arguments specified in "args", each can be of type String or number.  If args is missing, then 
-four default arguments are passed in: HAPI_HOME, id, infoJson, and dataJson.
+This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a 
+HapiDataSource and is used to load data.  The constructor is called with the 
+arguments specified in "args", each can be of type String or number.  If args is 
+missing, then four default arguments are passed in: HAPI_HOME, id, infoJson, and 
+dataJson.
 
-The tag "classpath" is used to specify the name of a jar file which contains the class.
+The tag "classpath" is used to specify the name of a jar file which contains the 
+class.
 
 ### aggregation source
-This combines pre-formatted csv responses into a stream of HapiRecords.  A file template
-is created using the URI_Templates specification.
+This combines pre-formatted csv responses into a stream of HapiRecords.  A file 
+template is created using the URI_Templates specification.
 
 ~~~~~
 {
