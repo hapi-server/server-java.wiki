@@ -117,7 +117,7 @@ each identifier.  This will control the info response as well as the data
 response.  
 
 ## info response
-The file <id>.json contains two nodes, "info" and "data" which will specify each 
+The file &lt;id&gt;.json contains two nodes, "info" and "data" which will specify each 
 response.  If the info node contains a well-formed info response, this response 
 is sent out from the server when info for this id requested.  As with the 
 catalog, sanity checks are performed to make sure the info response is properly 
