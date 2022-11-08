@@ -45,7 +45,7 @@ give a simple way to check that everything is running properly.
 The server has one variable which configures it, hapi_home.  (This
 is loaded into the server using getServletContext().getInitParameter("hapi_home"),
 so either web.xml is edited, or your container may allow for this to be
-set externally. This will be the 
+set externally.) This will be the 
 name of a web-process-writable directory where the configuration is stored, 
 along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
 
