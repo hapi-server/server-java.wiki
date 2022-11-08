@@ -47,7 +47,9 @@ is loaded into the server using getServletContext().getInitParameter("hapi_home"
 so either web.xml is edited, or your container may allow for this to be
 set externally.) This will be the 
 name of a web-process-writable directory where the configuration is stored, 
-along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
+along with computed and cached responses.  When the server is first run, 
+a configuration containing an example data source is created.  Here is /tmp/hapi-server/,
+the default location:
 
 ~~~~~
 spot9> ls /tmp/demo-hapi-server/
