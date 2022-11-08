@@ -42,7 +42,10 @@ This code can be cloned and compiled against a server such as Apache Tomcat,
 version 8.0 and up.  The server will initially have one dataset, intended to 
 give a simple way to check that everything is running properly.
 
-The server has one variable which configures it, hapi_home.  This will be the 
+The server has one variable which configures it, hapi_home.  (This
+is loaded into the server using getServletContext().getInitParameter("hapi_home"),
+so either web.xml is edited, or your container may allow for this to be
+set externally. This will be the 
 name of a web-process-writable directory where the configuration is stored, 
 along with computed and cached responses.  Here is /tmp/jbf-hapi-server/:
 
