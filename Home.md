@@ -42,20 +42,21 @@ This code can be cloned and compiled against a server such as Apache Tomcat,
 version 8.0 and up.  The server will initially have one dataset, intended to 
 give a simple way to check that everything is running properly.
 
-The server has one variable which configures it, hapi_home.  (This
+The server has one variable which configures it, hapi_home.  This
 is loaded into the server using getServletContext().getInitParameter("hapi_home"),
-so either web.xml is edited, or your container may allow for this to be
-set externally.) This will be the 
+and when this is the default, /tmp/hapi-server/, then the environment variable
+HAPI_HOME is used.  So either web.xml is edited, or your container may allow for this to be
+set externally, and finally the environment variable HAPI_HOME can be set. This will be the 
 name of a web-process-writable directory where the configuration is stored, 
 along with computed and cached responses.  When the server is first run, 
 a configuration containing an example data source is created.  Here is /tmp/hapi-server/,
 the default location:
 
 ~~~~~
-spot9> ls /tmp/demo-hapi-server/
+spot9> ls /tmp/hapi-server/
 about.json  capabilities.json  catalog.json  config  data  info
 
-spot9> ls /tmp/demo-hapi-server/config/
+spot9> ls /tmp/hapi-server/config/
 catalog.json  config.json
 ~~~~~
 
