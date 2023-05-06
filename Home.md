@@ -114,7 +114,7 @@ touch ${HAPI_HOME}/config/catalog.json
 and then reload the page, or cached response, ${HAPI_HOME}/catalog.json, can be 
 deleted.
 
-The file ${HAPI_HOME}/config/x_landing_page.json allows you to customize which datasets are shown, with JSON
+The file ${HAPI_HOME}/config/x_landing.json allows you to customize which datasets are shown, with JSON
 arrays "x_landing_include" and "x_landing_exclude", and integer "x-landing-count".
 
 # dataset configurations
