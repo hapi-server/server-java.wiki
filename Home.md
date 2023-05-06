@@ -114,6 +114,9 @@ touch ${HAPI_HOME}/config/catalog.json
 and then reload the page, or cached response, ${HAPI_HOME}/catalog.json, can be 
 deleted.
 
+The file ${HAPI_HOME}/config/x_landing_page.json allows you to customize which datasets are shown, with JSON
+arrays "x_landing_include" and "x_landing_exclude", and integer "x-landing-count".
+
 # dataset configurations
 Each dataset within the HAPI server has a unique id.  For example, 
 https://cdaweb.gsfc.nasa.gov/hapi/info?id=GOES13_EPS-MAGED_1MIN uses the id 
