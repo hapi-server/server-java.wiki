@@ -258,8 +258,8 @@ This allows a custom Java class to read in the data.
 This will create an instance of org.hapiserver.WindSwe2mDataSource, which is a 
 HapiDataSource and is used to load data.  The constructor is called with the 
 arguments specified in "args", each can be of type String or number.  If args is 
-missing, then four default arguments are passed in: HAPI_HOME, id, infoJson, and 
-dataJson.
+missing, then four default arguments are passed in: HAPI_HOME, id, info, and 
+data.  The arguments **info** and **data** are JSONObjects.
 
 The tag "classpath" is used to specify the name of a jar file which contains the 
 class.
