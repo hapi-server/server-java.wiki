@@ -150,14 +150,16 @@ is valid up to 24 hours ago.  Other macros include:
 
 The file can also contain an info node with "source"="spawn" and a command which 
 is issued which will provide the response.  When this is the case, the command 
-is run and the result is stored in the info cache.  Updating the config file 
+is run and the result is stored in the HAPI_HOME/info cache.  Updating the configuration file 
 timestamp (with the touch command) will cause the configuration to be re-read 
 and executed.
 
-Some servers will have many dataset ids which all have the same info response.  
-In this case, the one info response can be specified using the file 
+Some servers will have many dataset ids which all have the same info response.  In 
+this case, the one info response can be specified using the file 
 "config.json".  Note this means that "config" and "catalog" cannot be used as 
 dataset names.
+
+Note if &lt;id&gt;.json is used, then updates to catalog.json or config.json are ignored.
 
 ## data response
 The "data" node of configuration files controls how data is read in.  There are 
