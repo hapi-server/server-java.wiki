@@ -161,6 +161,9 @@ dataset names.
 
 Note if &lt;id&gt;.json is used, then updates to catalog.json or config.json are ignored.
 
+Last, if a parameter in the info response has x_format specified to be a Python or Java-style
+format string, like "%.3f" or "%.4e", then this will be used to format the CSV responses.
+
 ## data response
 The "data" node of configuration files controls how data is read in.  There are 
 a number of supported "source" values.  For example, "spawn" and then "command" 
