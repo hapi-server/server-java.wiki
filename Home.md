@@ -57,10 +57,16 @@ spot9> ls /tmp/hapi-server/
 about.json  capabilities.json  catalog.json  config  data  info
 
 spot9> ls /tmp/hapi-server/config/
-catalog.json  config.json
+config.json
 ~~~~~
 
-## config/catalog.json
+## catalog.json and infos
+The file `catalog.json` is the catalog which is sent out.  It is typically computed,
+using a specification file `config.json` in the `config` directory.  Likewise, the 
+info folder contains computed info responses.  Note, simple servers can be implemented
+by writing these files without a config directory, but this is not recommended.
+
+## config/config.json
 This is the configuration for the catalog.  This can be just the contents that 
 should be sent when a catalog request is made.  When the server is started and 
 the first catalog request is made, this file time is compared to catalog.json in 
