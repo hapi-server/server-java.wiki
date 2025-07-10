@@ -120,6 +120,25 @@ touch ${HAPI_HOME}/config/catalog.json
 and then reload the page, or cached response, ${HAPI_HOME}/catalog.json, can be 
 deleted.
 
+### options
+The file config.json can also contain a node `options` which is a set of name-value
+pairs.  These define macros which are resolved when reading in the configuration.  For example, 
+```
+   "options": {
+        "homeDir":"file:///home/tomcat/serverdata/",
+        "homeDir_doc":"location of data for the server"
+   },
+   "groups": {
+       "config": {
+           "catalog": {
+                ...
+                "args": [ "${homeDir}" ]
+                ...
+           }
+       }
+   }
+```
+
 The file ${HAPI_HOME}/config/x_landing.json allows you to customize which datasets are shown, with JSON
 arrays "x_landing_include" and "x_landing_exclude", and integer "x-landing-count".
 
@@ -128,8 +147,8 @@ Each dataset within the HAPI server has a unique id.  For example,
 https://cdaweb.gsfc.nasa.gov/hapi/info?id=GOES13_EPS-MAGED_1MIN uses the id 
 GOES13_EPS-MAGED_1MIN.  This will be paired with a time range to request data 
 from the HAPI server.  In the server config area, files like <id>.json configure 
-each identifier.  This will control the info response as well as the data 
-response.  
+each identifier, or the group can be defined within config.json.  This will 
+control the info response as well as the data response.  
 
 ## info response
 The file &lt;id&gt;.json contains two nodes, "info" and "data" which will specify each 
