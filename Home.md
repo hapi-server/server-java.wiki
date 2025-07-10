@@ -138,6 +138,9 @@ pairs.  These define macros which are resolved when reading in the configuration
        }
    }
 ```
+## Server branding
+${HAPI_HOME}/config/about.json not only provides the about response for the server, but is also used
+to brand the server landing page.
 
 The file ${HAPI_HOME}/config/x_landing.json allows you to customize which datasets are shown, with JSON
 arrays "x_landing_include" and "x_landing_exclude", and integer "x-landing-count".
