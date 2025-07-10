@@ -125,14 +125,14 @@ The file config.json can also contain a node `options` which is a set of name-va
 pairs.  These define macros which are resolved when reading in the configuration.  For example, 
 ```
    "options": {
-        "homeDir":"file:///home/tomcat/serverdata/",
-        "homeDir_doc":"location of data for the server"
+        "otherHapiServer":"https://jfaden.net/HapiServerDemo/hapi",
+        "otherHapiServer_doc":"location of server we are wrapping"
    },
    "groups": {
        "config": {
            "catalog": {
                 ...
-                "args": [ "${homeDir}" ]
+                 "command": "wget -O - ${otherHapiServer}/catalog",
                 ...
            }
        }
