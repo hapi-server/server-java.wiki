@@ -67,8 +67,7 @@ info folder contains computed info responses.  Note, simple servers can be imple
 by writing these files without a config directory, but this is not recommended.
 
 ## config/config.json
-This is the configuration for the catalog.  This can be just the contents that 
-should be sent when a catalog request is made.  When the server is started and 
+This is the configuration for the catalog.  When the server is started and 
 the first catalog request is made, this file time is compared to catalog.json in 
 the main directory and updates will be accepted into the server.  For 
 example, a new dataset is added and the json saved.  A request is made for the 
@@ -78,16 +77,17 @@ error is corrected.
 
 Entries can also refer to an external source which will generate the catalog.
 For example, the HAPI server may be wrapping another server type, simply 
-translating responses.  In this case, "x_group_id" and "x_source" identify how
+translating responses.  In this case, "group_id" and "source" identify how
 the catalog entries will be read in.  
 
 ~~~~~
-    "catalog" : [
+    "groups" : [
         {
-            "x_group_id": "wrap_hapi_server",
-            "x_source": "spawn",
-            "x_command": "wget -O - https://jfaden.net/HapiServerDemo/hapi/catalog",
-            "x_config": {
+            "group_id": "wrap_hapi_server",
+            "config": {
+                "catalog": {
+                    "source":"spawn",
+                    "command": "wget -O - https://jfaden.net/HapiServerDemo/hapi/catalog",
                 "info": {
                     "source":"spawn",
                     "command":"wget -O - https://jfaden.net/HapiServerDemo/hapi/info?id=${id}"
@@ -101,7 +101,7 @@ the catalog entries will be read in.
     ]
 ~~~~~
 
-In this example, where x_source is "spawn", the command "wget" is spawned and 
+In this example, where source is "spawn", the command "wget" is spawned and 
 the result will be a catalog. The entries in this catalog will be merged in to 
 the dataset catalog, replacing the one entry with the set returned by the spawn 
 call.  
