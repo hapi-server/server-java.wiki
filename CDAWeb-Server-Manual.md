@@ -11,3 +11,23 @@ The catalog and info requests are serviced using static files, which are kept an
 by an external process.  These files can be remote, and are currently served from the site
 https://cottagesystems.com/~jbf/hapi/p/cdaweb/data/hapi/catalog.json and https://cottagesystems.com/~jbf/hapi/p/cdaweb/data/hapi/info/
 The intent is the process will be migrated to be co-located with the server soon.
+
+The HAPI server is distributed as a war file which is built by Jeremy at his site.  Directions
+could easily be created.  Note this war file contains both server-java and the CDAWeb code,
+along with some other servers.  The CDAWeb code can be built separately and linked in separately
+as well, using the server-java instructions for loading an external jar file.  (This is
+just a reference to the jar file in the configuration.)
+
+# Installation
+The war file is connected to the server depending on the server run, and should be documented 
+elsewhere.  It expects "hapi" to be in requests, so for example if the installation location
+is https://cottagesystems.com/server/cdaweb/hapi, then it should be installed at https://cottagesystems.com/server/cdaweb/.
+
+By default the web app will look in /tmp/hapi-server/config/config.json for its configuration.
+The file may already be set up to be the CDAWeb server, or it can be set using the configuration
+at https://github.com/hapi-server/server-java/blob/main/CDAWebServer/src/org/hapiserver/source/cdaweb/config.json.
+This file should be downloaded (from the raw link) and put at /tmp/hapi-server/config/config.json.
+Note server-java's configuration can be moved, using the environment variable HAPI_HOME or the
+servlet initParam "hapi_home".
+
+
