@@ -55,3 +55,11 @@ external process will be moved to CDAWeb and it should be a directory containing
 `cacheDir` is the location where responses from web services are stored.  These are CDF files, and will be used for short
 periods (five minutes, presently) to service requests.
 
+## Additional Branding
+HAPI_HOME/config/ will also contain about.json, which can be modified to describe the server.
+
+## Updates
+When the time stamp of HAPI_HOME/config/config.json is updated, then the server configuration is reloaded.
+
+# Testing
+Configuration can be confirmed by navigating to the web directory, and seeing that ten or so parameters are presented.
