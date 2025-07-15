@@ -35,9 +35,9 @@ The configuration file config.json will contain a tag "options" which looks like
 ```
  {
     "options": {
-        "homeDir":"file:///net/spot10/hd1_8t/home/weigel/cdawmeta/",
+        "homeDir":"https://cottagesystems.com/~jbf/hapi/p/cdaweb/",
         "homeDir_doc":"location for the server",
-        "cacheDir":"file:///net/spot10/hd1_8t/home/tomcat/hapi-cdaweb/cache/",
+        "cacheDir":"file:///tmp/hapi-cdaweb/cache/",
         "cacheDir_doc": "read-write location where files will be downloaded.",
         "catalogHome": "${homeDir}/data/hapi/catalog.json",
         "catalogHome_doc": "read-only location of the catalog file",
