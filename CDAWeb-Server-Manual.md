@@ -30,4 +30,24 @@ This file should be downloaded (from the raw link) and put at /tmp/hapi-server/c
 Note server-java's configuration can be moved, using the environment variable HAPI_HOME or the
 servlet initParam "hapi_home".
 
+## config.json
+The configuration file config.json will contain a tag "options" which looks like:
+```
+ {
+    "options": {
+        "homeDir":"file:///net/spot10/hd1_8t/home/weigel/cdawmeta/",
+        "homeDir_doc":"location for the server",
+        "cacheDir":"file:///net/spot10/hd1_8t/home/tomcat/cdaweb/tmp/",
+        "cacheDir_doc": "read-write location where files will be downloaded.",
+        "catalogHome": "${homeDir}/data/hapi/catalog.json",
+        "catalogHome_doc": "read-only location of the catalog file",
+        "infoHome": "${homeDir}/data/hapi/info/",
+        "infoHome_doc": "read-only root folder (website or file://...) containing \"info\" directory and \"catalog.json\"",
+        "metaHome": "${homeDir}/data/cdfmetafile/",
+        "metaHome_doc": "read-only root folder (website or file://...) containing \"info\" directory with file listings."
+    },
+...
+}
+```
+Though `homeDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `homeDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.
 
