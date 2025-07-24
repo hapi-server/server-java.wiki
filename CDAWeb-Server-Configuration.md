@@ -33,20 +33,20 @@ servlet initParam "hapi_home".
 ## config.json
 The configuration file config.json will contain a tag "options" which looks like:
 ```
- {
+{
     "options": {
-        "homeDir":"https://cottagesystems.com/~jbf/hapi/p/cdaweb/",
-        "homeDir_doc":"location for the server",
-        "cacheDir":"file:///tmp/hapi-cdaweb/cache/",
+        "cdawmetaDir":"https://cottagesystems.com/~jbf/hapi/p/cdaweb/",
+        "cdawmetaDir_doc":"location for the server",
+        "cacheDir":"file:///tmp/cdaweb-hapi/cache/",
         "cacheDir_doc": "read-write location where files will be downloaded.",
-        "catalogHome": "${homeDir}/data/hapi/catalog.json",
+        "catalogHome": "${cdawmetaDir}/data/hapi/catalog.json",
         "catalogHome_doc": "read-only location of the catalog file",
-        "infoHome": "${homeDir}/data/hapi/info/",
+        "infoHome": "${cdawmetaDir}/data/hapi/info/",
         "infoHome_doc": "read-only root folder (website or file://...) containing \"info\" directory and \"catalog.json\"",
-        "metaHome": "${homeDir}/data/cdfmetafile/",
+        "metaHome": "${cdawmetaDir}/data/cdfmetafile/",
         "metaHome_doc": "read-only root folder (website or file://...) containing \"info\" directory with file listings."
     },
-...
+    ...
 }
 ```
 Though `homeDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `homeDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.  Soon this
