@@ -62,4 +62,4 @@ The HAPI_HOME/config/config.json contains a section "about" which can be used to
 When the file timestamp of HAPI_HOME/config/config.json is updated, then the server configuration is reloaded.
 
 # Testing
-Configuration can be confirmed by navigating to the web directory, and seeing that ten or so parameters are presented.
+Configuration can be confirmed by navigating to the web directory (see https://cottagesystems.com/server/cdaweb/hapi for example), and seeing that ten or so parameters are presented.
