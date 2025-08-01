@@ -49,17 +49,17 @@ The configuration file config.json will contain a tag "options" which looks like
     ...
 }
 ```
-Though `homeDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `homeDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.  Soon this
+Though `cdawmetaDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `homeDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.  Soon this
 external process will be moved to CDAWeb and it should be a directory containing "data/hapi/" and "data/cdfmetafile/".
 
 `cacheDir` is the location where responses from web services are stored.  These are CDF files, and will be used for short
 periods (five minutes, presently) to service requests.
 
 ## Additional Branding
-HAPI_HOME/config/ will also contain about.json, which can be modified to describe the server.
+The HAPI_HOME/config/config.json contains a section "about" which can be used to do some minimal branding. 
 
 ## Updates
-When the time stamp of HAPI_HOME/config/config.json is updated, then the server configuration is reloaded.
+When the file timestamp of HAPI_HOME/config/config.json is updated, then the server configuration is reloaded.
 
 # Testing
 Configuration can be confirmed by navigating to the web directory, and seeing that ten or so parameters are presented.
