@@ -49,7 +49,7 @@ The configuration file config.json will contain a tag "options" which looks like
     ...
 }
 ```
-Though `cdawmetaDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `homeDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.  Soon this
+Though `cdawmetaDir` and `cacheDir` are URLs, they should always be files local to the machine the server is running on.  During testing, `cdawmetaDir` can be a remote site, and will be `https://cottagesystems.com/~jbf/hapi/p/cdaweb/`.  Soon this
 external process will be moved to CDAWeb and it should be a directory containing "data/hapi/" and "data/cdfmetafile/".
 
 `cacheDir` is the location where responses from web services are stored.  These are CDF files, and will be used for short
