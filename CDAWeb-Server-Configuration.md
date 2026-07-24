@@ -1,5 +1,5 @@
 # Introduction
-The CDAWeb HAPI server based on server-java uses a cache of CDAWeb web services responses to get file listings,
+The CDAWeb HAPI server based on server-java uses a cache of CDAWeb web service responses to get file listings,
 and then web services are used to generate CDF files when virtual variables are needed and
 CDF files directly when they are not.  For example, a request for AC_H0_MFI for 2025-02-08 through 2025-02-09
 will call the services to see that two CDF files can be used to service the request, and since
